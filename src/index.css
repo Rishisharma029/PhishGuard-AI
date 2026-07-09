@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-bg-base: #020617;
+  --color-surface: #111827;
+  --color-card-bg: #111827;
+  --color-primary: #2563EB;
+  --color-accent: #06B6D4;
+
+  /* Semantic success */
+  --color-success: #4ADE80;
+  --color-success-text: #4ADE80;
+  --color-success-bg: #14532D;
+  --color-success-border: #166534;
+
+  /* Semantic warning */
+  --color-warning: #FBBF24;
+  --color-warning-text: #FBBF24;
+  --color-warning-bg: #78350F;
+  --color-warning-border: #92400E;
+
+  /* Semantic danger */
+  --color-danger: #F87171;
+  --color-danger-text: #F87171;
+  --color-danger-bg: #7F1D1D;
+  --color-danger-border: #991B1B;
+
+  /* Semantic info */
+  --color-info: #A78BFA;
+  --color-info-text: #A78BFA;
+  --color-info-bg: #2E1065;
+  --color-info-border: #4C1D95;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Manrope', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Radii */
+  --radius-button: 10px;
+  --radius-input: 10px;
+  --radius-card: 14px;
+  --radius-dialog: 18px;
+  --radius-table: 12px;
+  --radius-badge: 9999px;
+
+  /* Shadows */
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+@layer base {
+  body {
+    @apply bg-bg-base text-slate-200 antialiased selection:bg-primary/30 selection:text-white;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    @apply tracking-tight;
+  }
+
+  code, pre, kbd {
+    font-family: var(--font-mono);
+  }
+
+  /* Custom glassmorphism helpers - strictly only where allowed */
+  .glass-panel {
+    @apply bg-slate-950/40 backdrop-blur-md border border-slate-800/40 shadow-soft;
+  }
+
+  .glass-modal {
+    @apply bg-slate-950/70 backdrop-blur-lg border border-slate-800/50 shadow-soft;
+  }
+
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+}
